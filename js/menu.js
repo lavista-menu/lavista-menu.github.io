@@ -35,13 +35,4 @@ if(typeof CAFE!=="undefined"){
   if(CAFE.phone){const p=CAFE.phone.replace(/\D/g,"");$("tel").textContent=CAFE.phoneShow||("+"+p);$("tel").hidden=false;
     const w=$("waBtn");w.href="https://wa.me/"+p;w.hidden=false;const c=$("callBtn");c.href="tel:+"+p;c.hidden=false}
 }
-/* الموسيقى: تبدأ بأول لمسة، وزر لإيقافها. اختيار الزبون يُحفَظ */
-const au=$("aud"),mb=$("music");au.volume=.35;
-const pref=()=>{try{return localStorage.getItem("lvMusic")}catch(e){return null}};
-const setPref=v=>{try{localStorage.setItem("lvMusic",v)}catch(e){}};
-function ui(on){mb.classList.toggle("on",on);mb.setAttribute("aria-pressed",on);mb.setAttribute("aria-label",on?"إيقاف الموسيقى":"تشغيل الموسيقى")}
-function play(){au.play().then(()=>ui(true)).catch(()=>ui(false))}
-mb.addEventListener("click",e=>{e.stopPropagation();if(au.paused){setPref("on");play()}else{au.pause();setPref("off");ui(false)}});
-if(pref()!=="off"){const first=()=>{document.removeEventListener("pointerdown",first);document.removeEventListener("keydown",first);if(au.paused&&pref()!=="off")play()};
-  document.addEventListener("pointerdown",first);document.addEventListener("keydown",first)}
 })();

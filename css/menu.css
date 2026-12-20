@@ -62,13 +62,8 @@ footer{background:var(--navy);color:#b9c4d8;padding-block:16px;font-size:.84rem}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 footer .fr{color:var(--brass-hi);font-size:1rem}footer .adm{color:#7f8da6;font-size:.8rem}
 
-.music{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--brass-hi);background:var(--navy);color:var(--brass-hi);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
-.music svg{width:22px;height:22px}
-.music .slash{position:absolute;width:28px;height:2px;background:var(--brass-hi);transform:rotate(-45deg);border-radius:2px}
-.music.on .slash{display:none}
-.music.on{background:var(--brass);color:#fff;border-color:var(--brass)}
 
 @media(max-width:520px){.chead h2{font-size:1.65rem}.l b{font-size:1.2rem}.p b{font-size:1.3rem}.hero{padding-top:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .seg button{white-space:nowrap}
-@media(max-width:520px){.seg button em{display:none}.music{width:40px;height:40px}.music svg{width:19px;height:19px}}
+@media(max-width:520px){.seg button em{display:none}}
